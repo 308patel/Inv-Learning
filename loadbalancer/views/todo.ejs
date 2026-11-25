@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Micro-Service Todo List</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      
+      /* Color schemes based on port to visually distinguish them */
+      <% if (port == 3001) { %>
+        --accent-glow: 0 0 25px rgba(56, 189, 248, 0.4);
+        --accent-color: #38bdf8;
+        --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%);
+      <% } else if (port == 3002) { %>
+        --accent-glow: 0 0 25px rgba(244, 63, 94, 0.4);
+        --accent-color: #f43f5e;
+        --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      <% } else { %>
+        --accent-glow: 0 0 25px rgba(168, 85, 247, 0.4);
+        --accent-color: #a855f7;
+        --accent-gradient: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      <% } %>
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), var(--accent-glow);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ffffff, var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-container {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .server-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      box-shadow: var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+
+    .todo-form {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .todo-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color);
+      padding: 14px 20px;
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .todo-input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.03);
+    }
+
+    .add-btn {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--accent-glow);
+    }
+
+    .add-btn:active {
+      transform: translateY(0);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* Custom Scrollbar */
+    .todo-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .todo-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .todo-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      border-radius: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .todo-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateX(2px);
+    }
+
+    .todo-text {
+      color: var(--text-primary);
+      font-size: 1rem;
+      word-break: break-all;
+    }
+
+    .delete-form {
+      display: flex;
+      align-items: center;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .delete-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">Distributed Todo List</h1>
+      <div class="badge-container">
+        <div class="server-badge">
+          <span class="status-dot"></span>
+          <span>Served by Port <strong><%= port %></strong></span>
+        </div>
+      </div>
+    </div>
+
+    <form class="todo-form" action="/add" method="POST">
+      <input 
+        type="text" 
+        name="title" 
+        class="todo-input" 
+        placeholder="Add a new task..." 
+        required 
+        autocomplete="off"
+      >
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <ul class="todo-list">
+      <% if (todos.length === 0) { %>
+        <div class="empty-state">No tasks yet. Enjoy your day!</div>
+      <% } else { %>
+        <% todos.forEach(todo => { %>
+          <li class="todo-item">
+            <span class="todo-text"><%= todo.text %></span>
+            <form class="delete-form" action="/delete/<%= todo.id %>" method="POST">
+              <button type="submit" class="delete-btn" title="Delete Task">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+              </button>
+            </form>
+          </li>
+        <% }) %>
+      <% } %>
+    </ul>
+  </div>
+</body>
+</html>
