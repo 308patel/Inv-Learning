@@ -1,7 +1,7 @@
 // In-memory data only. Data resets whenever the server restarts.
 const users = [
   { id: 1, name: 'Aarav Patel', email: 'aarav@example.com', age: 25 },
-  { id: 2, name: 'Diya Shah', email: 'diya@example.com', age: 28 },
+  { id: 2, name: 'Diya Shah', email: 'diya@example.com', age: 28 }
 ];
 
 const products = [

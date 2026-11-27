@@ -13,6 +13,7 @@ const getUserById = (req, res) => {
 const createUser = (req, res) => {
   const { name, email, age } = req.body;
 
+  console.log(">>>>>>>>>>>", req.body)
   if (!name || !email || age === undefined) {
     return res.status(400).json({ success: false, message: 'name, email and age are required' });
   }
@@ -31,7 +32,7 @@ const createUser = (req, res) => {
   };
 
   users.push(newUser);
-  res.status(201).json({ success: true, message: 'User created successfully', data: newUser });
+  res.status(201).json({ success: true, message: 'User created successfully', data: newUser, users: users });
 };
 
 const updateUser = (req, res) => {
@@ -51,11 +52,11 @@ const updateUser = (req, res) => {
   if (age !== undefined && (!Number.isFinite(Number(age)) || Number(age) < 0)) {
     return res.status(400).json({ success: false, message: 'age must be a non-negative number' });
   }
-  if (email !== undefined && users.some((item) =>
-    item.id !== user.id && item.email.toLowerCase() === email.trim().toLowerCase()
-  )) {
-    return res.status(409).json({ success: false, message: 'Email already exists' });
-  }
+  // if (email !== undefined && users.some((item) =>
+  //   item.id !== user.id && item.email.toLowerCase() === email.trim().toLowerCase()
+  // )) {
+  //   return res.status(409).json({ success: false, message: 'Email already exists' });
+  // }
 
   if (name !== undefined) user.name = name.trim();
   if (email !== undefined) user.email = email.trim();
