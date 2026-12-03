@@ -14,7 +14,8 @@ const createUser = (req, res) => {
   const { name, email, age } = req.body;
 
   console.log(">>>>>>>>>>>", req.body)
-  if (!name || !email || age === undefined) {
+  if (!name  || !email || age === undefined || age === 0) {
+    console.log(">>>>>>>>sss>>>", req.body)
     return res.status(400).json({ success: false, message: 'name, email and age are required' });
   }
   if (typeof name !== 'string' || typeof email !== 'string' || !Number.isFinite(Number(age)) || Number(age) < 0) {
