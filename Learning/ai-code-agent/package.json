@@ -1,0 +1,71 @@
+{
+  "name": "ai-code-agent",
+  "displayName": "AI Code Agent (Ollama)",
+  "description": "Personal AI coding assistant — unlimited free tokens via Ollama",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.74.0" },
+  "categories": ["Other", "Machine Learning"],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCodeAgent",
+          "title": "AI Code Agent",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "aiCodeAgent": [
+        {
+          "type": "webview",
+          "id": "aiCodeAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiCodeAgent.newSession",
+        "title": "New Chat Session",
+        "icon": "$(add)"
+      },
+      {
+        "command": "aiCodeAgent.clearAllSessions",
+        "title": "Clear All Sessions",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiCodeAgent.newSession",
+          "when": "view == aiCodeAgent.chatView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "aiCodeAgent.clearAllSessions",
+          "when": "view == aiCodeAgent.chatView",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Code Agent",
+      "properties": {
+        "aiCodeAgent.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server URL"
+        },
+        "aiCodeAgent.defaultModel": {
+          "type": "string",
+          "default": "codellama",
+          "description": "Default Ollama model to use"
+        }
+      }
+    }
+  }
+}

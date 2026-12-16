@@ -1,0 +1,29 @@
+// for postgress
+// npx drizzle-kit generate 
+// npx drizzle-kit migrate
+
+// for mysql
+// npx drizzle-kit push
+// npx drizzle-kit pop
+
+
+// can use turneray operator to set multiple condition in drizzle query
+// const user = await db.select().from(Users).where(filter.length > 0 ? and(...filter) : undefined);
+
+// can check condition using functions like eq, gt, lt, gte, lte, like, not, or, in
+// example => const user = await db.select().from(Users).where(eq(Users.age, 25)).or(like(Users.name, `%John%`));
+
+// can select specific columns using select({colname:colname, colname2:colname2, ...})
+// example => const user = await db.select({name:Users.name, age:Users.age}).from(Users).where(eq(Users.age, 25));
+
+// can use sql template literals using sql`colname`
+// example => const user = await db.select({name:sql`name`, age:sql`age`}).from(Users).where(eq(Users.age, 25));
+
+// can use alias for columns using alias('alias')
+// example => const user = await db.select({name:Users.name.alias('name'), age:Users.age.alias('age')}).from(Users).where(eq(Users.age, 25));
+
+// can use sql functions using sql`function()`
+// example => const user = await db.select({name:sql`UPPER(name)`, age:Users.age}).from(Users).where(eq(Users.age, 25));
+
+// can populate relational table using with clause in select query
+// example => const user = await db.select().from(Users).where(eq(Users.id, 1)).with({ role: true });

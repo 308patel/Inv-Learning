@@ -1,0 +1,62 @@
+{
+  "collectionName": "components_tech_teches",
+  "info": {
+    "displayName": "tech"
+  },
+  "options": {},
+  "attributes": {
+    "techName": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "project_completed": {
+      "type": "string",
+      "required": true
+    },
+    "experienced_developers": {
+      "type": "string",
+      "required": true
+    },
+    "hours_of_experience": {
+      "type": "string",
+      "required": true
+    },
+    "experienced_developers_text": {
+      "type": "string",
+      "required": true
+    },
+    "projects_completed_text": {
+      "type": "string",
+      "required": true
+    },
+    "hr_exp_text": {
+      "type": "string",
+      "required": true
+    },
+    "tes": {
+      "type": "customField",
+      "customField": "plugin::jodit-editor.jodit",
+      "options": {
+        "height": 400,
+        "readonly": false,
+        "buttons": "source, bold, italic, underline, strikethrough, superscript, subscript, eraser, font, fontsize, brush, paragraph, classSpan, |, ul, ol, indent, outdent, left, center, right, justify, |, link, unlink, strapiMedia, image, file, video, table, hr, symbols, lineHeight, |, copy, cut, paste, copyformat, selectall, undo, redo, fullsize, print, preview, find, spellcheck, about",
+        "toolbar": true,
+        "fonts": "",
+        "fontSizes": "",
+        "webp": ""
+      }
+    }
+  },
+  "config": {}
+}
